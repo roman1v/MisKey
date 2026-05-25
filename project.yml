@@ -1,0 +1,49 @@
+name: MisKey
+options:
+  bundleIdPrefix: com.miskey
+  deploymentTarget:
+    macOS: "13.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+configs:
+  Debug: debug
+  Release: release
+
+targets:
+  MisKey:
+    type: application
+    platform: macOS
+    sources:
+      - path: MisKey
+        excludes:
+          - "**/.DS_Store"
+    resources:
+      - path: MisKey/Resources
+        type: folder
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.miskey.MisKey
+        INFOPLIST_FILE: MisKey/Info.plist
+        CODE_SIGN_ENTITLEMENTS: MisKey/MisKey.entitlements
+        SWIFT_VERSION: "5.9"
+        MACOSX_DEPLOYMENT_TARGET: "13.0"
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        ENABLE_HARDENED_RUNTIME: YES
+        OTHER_LDFLAGS: "$(inherited) -framework Carbon -framework ApplicationServices"
+        ENABLE_TESTABILITY: YES
+    dependencies:
+      - sdk: Carbon.framework
+      - sdk: ApplicationServices.framework
+
+  MisKeyTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [MisKeyTests]
+    settings:
+      base:
+        SWIFT_VERSION: "5.9"
+        MACOSX_DEPLOYMENT_TARGET: "13.0"
+    dependencies:
+      - target: MisKey
