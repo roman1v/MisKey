@@ -1,4 +1,5 @@
 import Carbon.HIToolbox
+import Combine
 import CoreGraphics
 import Foundation
 import SwiftUI
@@ -17,6 +18,7 @@ final class AppCoordinator: ObservableObject {
     private var converter: Converter?
 
     private var pendingUndo = false  // cleared by any keyDown after a conversion
+    private var cancellables = Set<AnyCancellable>()
 
     init() {
         start()
@@ -27,6 +29,17 @@ final class AppCoordinator: ObservableObject {
         inputWatcher.start()
         tapController.delegate = self
         permissions.startPolling()
+
+        // Keep the matcher's trigger key in sync with settings. @AppStorage writes
+        // to UserDefaults, which posts didChangeNotification on every change.
+        hotkey.triggerKeyCode = store.hotkeyKeyCode
+        NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification)
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in
+                guard let self else { return }
+                self.hotkey.triggerKeyCode = self.store.hotkeyKeyCode
+            }
+            .store(in: &cancellables)
 
         // Start tap as soon as AX permission is available.
         if permissions.allGranted {
