@@ -50,10 +50,10 @@ final class EventTapController {
             guard let self else { return }
             self.tapRunLoop = CFRunLoopGetCurrent()
             CFRunLoopAddSource(CFRunLoopGetCurrent(), source, .commonModes)
-            CFRunLoop.run()
+            CFRunLoopRun()
         }
         thread.name = "com.miskey.eventtap"
-        thread.qualityOfService = .userInteractive
+        thread.qualityOfService = QualityOfService.userInteractive
         tapThread = thread
         thread.start()
     }

@@ -9,7 +9,7 @@ struct SettingsView: View {
             Section("Behaviour") {
                 Toggle("Enabled", isOn: $store.enabled)
                 Toggle("Launch at login", isOn: $store.launchAtLogin)
-                    .onChange(of: store.launchAtLogin) { _, new in
+                    .onChange(of: store.launchAtLogin) { new in
                         LoginItem.setEnabled(new)
                     }
             }

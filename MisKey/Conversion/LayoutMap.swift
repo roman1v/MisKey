@@ -5,8 +5,7 @@ struct LayoutMap {
     let ruToEn: [Character: Character]
 
     static func load() throws -> LayoutMap {
-        guard let url = Bundle.main.url(forResource: "en_ru", withExtension: "json",
-                                        subdirectory: "layouts")
+        guard let url = Bundle.main.url(forResource: "en_ru", withExtension: "json")
         else { throw Error.resourceNotFound }
 
         let raw = try JSONDecoder().decode(

@@ -20,7 +20,6 @@ targets:
           - "**/.DS_Store"
     resources:
       - path: MisKey/Resources
-        type: folder
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.miskey.MisKey

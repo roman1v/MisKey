@@ -38,7 +38,7 @@ final class InputSourceWatcher {
 
     func updateCurrentSource() {
         guard let source = TISCopyCurrentKeyboardInputSource()?.takeRetainedValue() else { return }
-        currentSourceID = sourceID(of: source)
+        currentSourceID = Self.sourceID(of: source)
         isIME = !currentSourceID.hasPrefix("com.apple.keylayout.")
     }
 
